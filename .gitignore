@@ -1,0 +1,9 @@
+*.dta
+*.csv
+*.parquet
+*.xlsx
+*.pkl
+*.joblib
+.venv/
+__pycache__/
+data/

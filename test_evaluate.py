@@ -9,7 +9,7 @@ from evaluate import evaluate, split
 class EvaluationChecks(unittest.TestCase):
     def setUp(self):
         self.frame = pd.DataFrame([
-            dict(clust=i, province=1+i%5, ur=1+i%2, member=1+(i+j)%7,
+            dict(clust=i, province=1+i%5, ur=1+i%2, member=1+i%7,
                  pov_jan=100 if j==0 else 0)
             for i in range(40) for j in range(4)
         ])
@@ -36,3 +36,4 @@ class EvaluationChecks(unittest.TestCase):
         self.assertIn('Balanced logistic regression', base)
         self.assertIn('Neural network', base)
         self.assertEqual(base, report(self.frame.assign(extra=self.frame.pov_jan)))
+
